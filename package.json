@@ -18,7 +18,7 @@
     "com.rpgframework.core": "0.10.0",
     "com.rpgframework.core.sharedtypes": "0.4.0",
     "com.rpgframework.debugroom.sharedtypes": "0.2.0",
-    "com.rpgframework.di": "6.1.0",
+    "com.rpgframework.di": "7.0.0",
     "com.rpgframework.field.sharedtypes": "0.4.0",
     "com.rpgframework.hashing": "3.0.0"
   }
