@@ -106,7 +106,7 @@ namespace RPGFramework.DebugRoom
 
                 for (int i = 0; i < elements.Length; i++)
                 {
-                    elements[i] = new VariableSlot($"{variable.Name}[{i}]", variable.Bank, variable.GetElementOffset(i), variable.Width);
+                    elements[i] = new VariableSlot(VariablePath.Element(variable.Name, i), variable.Bank, variable.GetElementOffset(i), variable.Width);
                 }
 
                 return elements;
@@ -115,6 +115,7 @@ namespace RPGFramework.DebugRoom
             return RecordSlots(variable, 0, variable.Name);
         }
 
+        // Each field named as scripts write it, its index left out where it holds one value.
         internal static VariableSlot[] RecordSlots(VariableDefinition variable, int record, string recordName)
         {
             IReadOnlyList<VariableRecordField> fields = variable.Fields;
@@ -136,7 +137,8 @@ namespace RPGFramework.DebugRoom
 
                 for (int j = 0; j < field.Count; j++)
                 {
-                    string name = field.Count == 1 ? $"{recordName}.{field.Name}" : $"{recordName}.{field.Name}[{j}]";
+                    string fieldName = VariablePath.Field(recordName, field.Name);
+                    string name      = field.Count == 1 ? fieldName : VariablePath.Element(fieldName, j);
 
                     slots[next++] = new VariableSlot(name, variable.Bank, fieldOffset + j * size, field.Width);
                 }
@@ -165,12 +167,12 @@ namespace RPGFramework.DebugRoom
 
         string IDebugRoomList.GetRowText(int row)
         {
-            return $"{m_Variable.Name}[{row}]";
+            return VariablePath.Element(m_Variable.Name, row);
         }
 
         Task<DebugRoomChoice> IDebugRoomList.ChooseAsync(int row)
         {
-            string         name  = $"{m_Variable.Name}[{row}]";
+            string         name  = VariablePath.Element(m_Variable.Name, row);
             VariableSlot[] slots = VariablesPage.RecordSlots(m_Variable, row, name);
 
             return Task.FromResult(DebugRoomChoice.Open(new VariableSlotList(name, slots, m_MemoryService)));
