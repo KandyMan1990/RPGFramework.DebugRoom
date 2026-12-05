@@ -32,7 +32,7 @@ namespace RPGFramework.DebugRoom
 
             for (int i = 0; i < variables.Count; i++)
             {
-                if (variables[i].Bank is MemoryBank.Persistent or MemoryBank.Session)
+                if (variables[i].Bank == MemoryBank.Persistent || variables[i].Bank == MemoryBank.Session)
                 {
                     count++;
                 }
@@ -43,7 +43,7 @@ namespace RPGFramework.DebugRoom
 
             for (int i = 0; i < variables.Count; i++)
             {
-                if (variables[i].Bank is MemoryBank.Persistent or MemoryBank.Session)
+                if (variables[i].Bank == MemoryBank.Persistent || variables[i].Bank == MemoryBank.Session)
                 {
                     inMemoryService[next++] = variables[i];
                 }
