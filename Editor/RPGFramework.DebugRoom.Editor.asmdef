@@ -2,6 +2,7 @@
     "name": "RPGFramework.DebugRoom.Editor",
     "rootNamespace": "RPGFramework.DebugRoom.Editor",
     "references": [
+        "RPGFramework.Core.Editor",
         "RPGFramework.DebugRoom",
         "RPGFramework.DebugRoom.Authoring"
     ],
