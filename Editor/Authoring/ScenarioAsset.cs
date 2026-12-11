@@ -26,6 +26,20 @@ namespace RPGFramework.DebugRoom.Authoring
 
         internal VariableMapAsset VariableMap => m_VariableMap;
 
+        /// <summary>Whether the scenario sets any value of the variable whose permanent id is <paramref name="variableId" />.</summary>
+        internal bool Sets(uint variableId)
+        {
+            for (int i = 0; i < m_Values.Length; i++)
+            {
+                if (m_Values[i].VariableId == variableId)
+                {
+                    return true;
+                }
+            }
+
+            return false;
+        }
+
         /// <summary>The persistent bank the scenario starts with: the map's defaults, with its own values in place.</summary>
         internal byte[] ToBank(IPersistentValues values)
         {

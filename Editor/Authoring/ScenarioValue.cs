@@ -30,7 +30,8 @@ namespace RPGFramework.DebugRoom.Authoring
         [Tooltip("The value as the bytes it occupies in the bank, lowest first")]
         private ulong m_Value;
 
-        internal ulong Value => m_Value;
+        internal uint  VariableId => m_VariableId;
+        internal ulong Value      => m_Value;
 
         internal ScenarioValue(PersistentValue value, ulong bits)
         {
