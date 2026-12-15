@@ -40,8 +40,10 @@ battle mode allows it, as anywhere else.
 rest of the game: the values it sets apart from the variable map's defaults, every other persistent variable starting as
 a new game does — the field, the spawn point and the module among them. Its inspector lists the map's persistent
 variables in their own types, arrays and records opened out, with the Variable Map's own pickers — a field by name, a
-spawn point from that field's — and keeps only what differs from the map, shown in bold, each with a reset. It is
-authored whichever build profile is active.
+spawn point from that field's, a character by name for a roster record's — and keeps only what differs from the map,
+shown in bold, each with a reset. It is authored whichever build profile is active, and the Variable Map's Delete
+lists the scenarios setting a variable among what reads it. Under the define, the Game Data window (RPG Framework ›
+Game Data) shows a scenario in its Debug Room tab.
 
 **The room loads them as save files**, written from the assets as play begins in the editor and as a debug build is
 made — into the project's `Temp` folder, `Assets` untouched — and added to the build's StreamingAssets; a build without
