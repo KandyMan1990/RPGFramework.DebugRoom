@@ -60,7 +60,7 @@ saved on a device stays a save file: it loads in that build, but is not turned b
 
 Everything below sits inside `#if ENABLE_RPG_FRAMEWORK_DEBUG`, or in an assembly with it as a define constraint.
 
-1. **A scene for the room**, named for `ISceneDatabase`, with a `UIDocument` showing this package's
+1. **A scene for the room**, named in your `IModuleDatabase`, with a `UIDocument` showing this package's
    `Runtime/UI/DebugRoom.uxml`, an `InputAdapter` with your UI actions, a **Debug Room Module** object (GameObject >
    RPG Framework > Debug Room > Debug Room Module), which binds the room itself, and a `SceneInstallerMonoBehaviour`
    with the room's installer. List the scene in the debug profile's own scene list, so other profiles leave it out.
@@ -104,8 +104,12 @@ Everything below sits inside `#if ENABLE_RPG_FRAMEWORK_DEBUG`, or in an assembly
 
    The bundled providers list nothing where StreamingAssets cannot be listed, as on Android.
 
-4. **Its module id and scene**: `DebugRoomConstants.MODULE_ID => typeof(IDebugRoomModule)` in your `IModuleDatabase`,
-   and its scene's name for `IDebugRoomModule` in your `ISceneDatabase`.
+4. **Its module id and its scene's name**, in your `IModuleDatabase`:
+
+   ```csharp
+   DebugRoomConstants.MODULE_ID => new ModuleDefinition(typeof(IDebugRoomModule), "DebugRoomModule"),
+   ```
+
 5. **The way back from a field**: give your field scene's `InputAdapter` map the actions `ShoulderLeft`, `TriggerLeft`,
    `ShoulderRight`, `TriggerRight` and `Select`; the buttons they are bound to are the combination. Five keys held at once are awkward on a keyboard, and
    some keyboards do not register them all, so bind one key to all five actions as well: holding it holds the whole
