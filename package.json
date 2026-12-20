@@ -1,6 +1,6 @@
 {
   "name": "com.rpgframework.debugroom",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "displayName": "RPG Framework Debug Room",
   "description": "A module to jump to any field and spawn point, set any variable, start any battle and try the game's audio without playing through. Compiled only where ENABLE_RPG_FRAMEWORK_DEBUG is defined",
   "unity": "6000.7",
@@ -13,13 +13,13 @@
     "url": "https://github.com/KandyMan1990/RPGFramework.DebugRoom"
   },
   "dependencies": {
-    "com.rpgframework.audio": "8.1.0",
-    "com.rpgframework.battle.sharedtypes": "0.3.0",
-    "com.rpgframework.core": "0.11.0",
+    "com.rpgframework.audio": "8.2.0",
+    "com.rpgframework.battle.sharedtypes": "0.3.1",
+    "com.rpgframework.core": "0.12.0",
     "com.rpgframework.core.sharedtypes": "0.4.0",
-    "com.rpgframework.debugroom.sharedtypes": "0.2.0",
-    "com.rpgframework.di": "7.0.1",
-    "com.rpgframework.field.sharedtypes": "0.4.0",
+    "com.rpgframework.debugroom.sharedtypes": "0.2.1",
+    "com.rpgframework.di": "7.1.0",
+    "com.rpgframework.field.sharedtypes": "0.4.1",
     "com.rpgframework.hashing": "3.0.0"
   }
 }
