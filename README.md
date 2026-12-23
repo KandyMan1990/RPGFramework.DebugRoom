@@ -82,10 +82,11 @@ saved on a device stays a save file: it loads in that build, but is not turned b
 
 Everything below sits inside `#if ENABLE_RPG_FRAMEWORK_DEBUG`, or in an assembly with it as a define constraint.
 
-1. **A scene for the room**, named in your `IModuleDatabase`, with a `UIDocument` showing this package's
-   `Runtime/UI/DebugRoom.uxml`, an `InputAdapter` with your UI actions, a **Debug Room Module** object (GameObject >
-   RPG Framework > Debug Room > Debug Room Module), which binds the room itself, and a `SceneInstallerMonoBehaviour`
-   with the room's installer. List the scene in the debug profile's own scene list, so other profiles leave it out.
+1. **A scene for the room**, named in your `IModuleDatabase`, with a **Debug Room Module** object (GameObject >
+   RPG Framework > Debug Room > Debug Room Module), which binds the room itself and shows this package's
+   `Runtime/UI/DebugRoom.uxml` in its Panel Renderer, an `InputAdapter` with your UI actions, and a
+   `SceneInstallerMonoBehaviour` with the room's installer. List the scene in the debug profile's own scene list, so
+   other profiles leave it out.
 2. **The room's installer**, binding your generated field and arena databases, Field's spawn points for the room, as
    the room cannot reference Field, and your encounter database:
 

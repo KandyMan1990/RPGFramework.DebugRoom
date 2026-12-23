@@ -47,9 +47,9 @@ namespace RPGFramework.DebugRoom
         private readonly AudioPage            m_AudioPage;
         private readonly IDebugRoomList[]     m_Pages;
         private readonly List<DebugRoomLevel> m_Levels;
-        private readonly DebugRoomUI          m_UI;
 
         private InputAdapter     m_InputAdapter;
+        private DebugRoomUI      m_UI;
         private IDebugRoomNaming m_Naming;
         private int              m_NamingRow;
         private int              m_Page;
@@ -102,32 +102,16 @@ namespace RPGFramework.DebugRoom
                           m_AudioPage,
                           new BattlesPage(encounterDatabase, arenaDatabase, battleArgsStore, battleModeStore)
                       };
-
-            string[] pageNames = new string[m_Pages.Length];
-
-            for (int i = 0; i < m_Pages.Length; i++)
-            {
-                pageNames[i] = m_Pages[i].Title;
-            }
-
-            UIDocument document = m_ModuleScene.Find<UIDocument>();
-
-            m_UI = new DebugRoomUI(document.rootVisualElement, pageNames);
-
-            m_UI.RowChosen   += OnRowChosen;
-            m_UI.RowStepped  += OnRowStepped;
-            m_UI.PageChosen  += OnPageChosen;
-            m_UI.StepChosen  += OnStepChosen;
-            m_UI.NameEntered += OnNameEntered;
-            m_UI.CursorMoved += OnCursorMoved;
         }
 
         // Back from a battle the room shows its battles again, and the music the battle paused carries on, as the
         // field's does.
-        Task IModule.OnEnterAsync(byte entry)
+        async Task IModule.OnEnterAsync(byte entry)
         {
             m_InputAdapter = m_ModuleScene.Find<InputAdapter>();
             m_DIResolver.InjectInto(m_InputAdapter);
+
+            ShowUI(await m_ModuleScene.FindUIRootAsync());
 
             bool musicPaused = m_PausedMusicStore.TryTake(out MusicSnapshot pausedMusic);
 
@@ -144,8 +128,6 @@ namespace RPGFramework.DebugRoom
             m_InputRouter.Push(this);
 
             ShowPage(m_Page);
-
-            return Task.CompletedTask;
         }
 
         void IModule.OnRevealed()
@@ -196,6 +178,25 @@ namespace RPGFramework.DebugRoom
         }
 
         bool IInputContext.TakesMovement => true;
+
+        private void ShowUI(VisualElement root)
+        {
+            string[] pageNames = new string[m_Pages.Length];
+
+            for (int i = 0; i < m_Pages.Length; i++)
+            {
+                pageNames[i] = m_Pages[i].Title;
+            }
+
+            m_UI = new DebugRoomUI(root, pageNames);
+
+            m_UI.RowChosen   += OnRowChosen;
+            m_UI.RowStepped  += OnRowStepped;
+            m_UI.PageChosen  += OnPageChosen;
+            m_UI.StepChosen  += OnStepChosen;
+            m_UI.NameEntered += OnNameEntered;
+            m_UI.CursorMoved += OnCursorMoved;
+        }
 
         private void SetInputEnabled(bool enabled)
         {
