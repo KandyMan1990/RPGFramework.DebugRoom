@@ -1,5 +1,5 @@
 using System.IO;
-using RPGFramework.DebugRoom.Authoring;
+using RPGFramework.Core.Editor;
 
 namespace RPGFramework.DebugRoom.Editor
 {
@@ -9,9 +9,9 @@ namespace RPGFramework.DebugRoom.Editor
     /// </summary>
     internal sealed class ScenarioFiles
     {
-        private readonly ScenarioLibrary m_Library;
+        private readonly IScenarioLibrary m_Library;
 
-        internal ScenarioFiles(ScenarioLibrary library)
+        internal ScenarioFiles(IScenarioLibrary library)
         {
             m_Library = library;
         }
@@ -26,14 +26,17 @@ namespace RPGFramework.DebugRoom.Editor
 
             Directory.CreateDirectory(folder);
 
-            ScenarioAsset[] scenarios = m_Library.FindAll();
-            string[]        names     = new string[scenarios.Length];
+            string[] scenarios = m_Library.FindNames();
+            string[] names     = new string[scenarios.Length];
 
             for (int i = 0; i < scenarios.Length; i++)
             {
-                names[i] = ScenarioPaths.ToFileName(scenarios[i].name);
+                names[i] = ScenarioPaths.ToFileName(scenarios[i]);
 
-                File.WriteAllBytes(Path.Combine(folder, names[i] + ScenarioPaths.EXTENSION), m_Library.WriteSave(scenarios[i]));
+                if (m_Library.TryWriteSave(scenarios[i], out byte[] save))
+                {
+                    File.WriteAllBytes(Path.Combine(folder, names[i] + ScenarioPaths.EXTENSION), save);
+                }
             }
 
             File.WriteAllLines(Path.Combine(folder, ScenarioPaths.INDEX), names);

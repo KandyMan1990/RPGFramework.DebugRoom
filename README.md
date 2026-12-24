@@ -58,14 +58,10 @@ jump, and the field plays as it would have; the playthrough's clock starts with 
 back to its Battles page, the music the battle paused carrying on; a lost one goes to your game-over field unless the
 battle mode allows it, as anywhere else.
 
-**A scenario is an asset**, made with **Create › RPG Framework › Debug Room › Scenario** and kept in `Assets` with the
-rest of the game: the values it sets apart from the variable map's defaults, every other persistent variable starting as
-a new game does — the field, the spawn point and the module among them. Its inspector lists the map's persistent
-variables in their own types, arrays and records opened out, with the Variable Map's own pickers — a field by name, a
-spawn point from that field's, a character by name for a roster record's — and keeps only what differs from the map,
-shown in bold, each with a reset. It is authored whichever build profile is active, and the Variable Map's Delete
-lists the scenarios setting a variable among what reads it. Under the define, the Game Data window (RPG Framework ›
-Game Data) shows a scenario in its Debug Room tab.
+**A scenario is an asset of RPGFramework.Core's**, made with **Create › RPG Framework › Core › Scenario**: the values it sets
+apart from the variable map's defaults, the field, the spawn point and the module among them. That package's README,
+*Scenarios*, says how one is authored, whichever build profile is active. Under the define, the Game Data window (RPG
+Framework › Game Data) shows a scenario in its Debug Room tab.
 
 **The room loads them as save files**, written from the assets as play begins in the editor and as a debug build is
 made — into the project's `Temp` folder, `Assets` untouched — and added to the build's StreamingAssets; a build without

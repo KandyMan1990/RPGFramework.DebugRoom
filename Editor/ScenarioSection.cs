@@ -1,5 +1,4 @@
 using RPGFramework.Core.Editor;
-using RPGFramework.DebugRoom.Authoring;
 using UnityEngine.UIElements;
 
 namespace RPGFramework.DebugRoom.Editor
@@ -18,8 +17,9 @@ namespace RPGFramework.DebugRoom.Editor
         VisualElement IGameDataSection.Create()
         {
             IProjectAssetInspectorFactory inspectors = new ProjectAssetInspectorFactory();
+            IScenarioLibrary              scenarios  = new ScenarioLibrary();
 
-            return inspectors.Create(typeof(ScenarioAsset), TITLE);
+            return inspectors.Create(scenarios.AssetType, TITLE);
         }
     }
 }

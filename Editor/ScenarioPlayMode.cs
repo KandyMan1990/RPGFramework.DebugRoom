@@ -1,4 +1,4 @@
-using RPGFramework.DebugRoom.Authoring;
+using RPGFramework.Core.Editor;
 using UnityEditor;
 using UnityEngine;
 

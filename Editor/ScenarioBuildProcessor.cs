@@ -1,5 +1,5 @@
 using System;
-using RPGFramework.DebugRoom.Authoring;
+using RPGFramework.Core.Editor;
 using UnityEditor;
 using UnityEditor.Build;
 using UnityEditor.Build.Profile;
