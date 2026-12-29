@@ -44,7 +44,9 @@ namespace RPGFramework.DebugRoom
         private readonly IPausedMusicStore    m_PausedMusicStore;
         private readonly IMusicPlayer         m_MusicPlayer;
         private readonly IModuleScene         m_ModuleScene;
+        private readonly FieldsPage           m_FieldsPage;
         private readonly AudioPage            m_AudioPage;
+        private readonly BattlesPage          m_BattlesPage;
         private readonly IDebugRoomList[]     m_Pages;
         private readonly List<DebugRoomLevel> m_Levels;
 
@@ -69,11 +71,11 @@ namespace RPGFramework.DebugRoom
                                ISfxPlayer                    sfxPlayer,
                                IDebugMusicAssetProvider      musicProvider,
                                IDebugSfxAssetProvider        sfxProvider,
-                               IDebugFieldDatabase           fieldDatabase,
+                               IDebugFieldNameLoader         fieldNameLoader,
                                IDebugSpawnPointLoader        spawnPointLoader,
                                IFieldArgsStore               fieldArgsStore,
                                IDebugBattleEncounterDatabase encounterDatabase,
-                               IDebugBattleArenaDatabase     arenaDatabase,
+                               IDebugBattleArenaNameLoader   arenaNameLoader,
                                IBattleArgsStore              battleArgsStore,
                                IBattleModeStore              battleModeStore,
                                IModuleScene                  moduleScene)
@@ -86,7 +88,9 @@ namespace RPGFramework.DebugRoom
             m_PausedMusicStore  = pausedMusicStore;
             m_MusicPlayer       = musicPlayer;
             m_ModuleScene       = moduleScene;
+            m_FieldsPage        = new FieldsPage(fieldNameLoader, spawnPointLoader, fieldArgsStore, playTimeStore);
             m_AudioPage         = new AudioPage(musicProvider, sfxProvider, musicPlayer, sfxPlayer);
+            m_BattlesPage       = new BattlesPage(encounterDatabase, arenaNameLoader, battleArgsStore, battleModeStore);
             m_Levels            = new List<DebugRoomLevel>();
             m_Naming            = null;
             m_NamingRow         = 0;
@@ -96,11 +100,11 @@ namespace RPGFramework.DebugRoom
 
             m_Pages = new IDebugRoomList[]
                       {
-                          new FieldsPage(fieldDatabase, spawnPointLoader, fieldArgsStore, playTimeStore),
+                          m_FieldsPage,
                           new ScenariosPage(saveDataService, playTimeStore),
                           new VariablesPage(memoryService, variableMap),
                           m_AudioPage,
-                          new BattlesPage(encounterDatabase, arenaDatabase, battleArgsStore, battleModeStore)
+                          m_BattlesPage
                       };
         }
 
@@ -112,6 +116,9 @@ namespace RPGFramework.DebugRoom
             m_DIResolver.InjectInto(m_InputAdapter);
 
             ShowUI(await m_ModuleScene.FindUIRootAsync());
+
+            await m_FieldsPage.LoadAsync();
+            await m_BattlesPage.LoadAsync();
 
             bool musicPaused = m_PausedMusicStore.TryTake(out MusicSnapshot pausedMusic);
 

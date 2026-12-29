@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Threading.Tasks;
@@ -9,26 +10,35 @@ using RPGFramework.Hashing;
 
 namespace RPGFramework.DebugRoom
 {
-    /// <summary>Every field in the game's field database, each opening its spawn points, read from its bundle.</summary>
+    /// <summary>Every field the game has, each opening its spawn points, read from its bundle.</summary>
     internal sealed class FieldsPage : IDebugRoomList
     {
-        private readonly IReadOnlyList<string>  m_FieldNames;
+        private readonly IDebugFieldNameLoader  m_FieldNameLoader;
         private readonly IDebugSpawnPointLoader m_SpawnPointLoader;
         private readonly IFieldArgsStore        m_FieldArgsStore;
         private readonly IPlayTimeStore         m_PlayTimeStore;
 
+        private IReadOnlyList<string> m_FieldNames;
+
         string IDebugRoomList.Title => "Fields";
         int IDebugRoomList.   Count => m_FieldNames.Count;
 
-        internal FieldsPage(IDebugFieldDatabase    fieldDatabase,
+        internal FieldsPage(IDebugFieldNameLoader  fieldNameLoader,
                             IDebugSpawnPointLoader spawnPointLoader,
                             IFieldArgsStore        fieldArgsStore,
                             IPlayTimeStore         playTimeStore)
         {
-            m_FieldNames       = fieldDatabase.FieldNames;
+            m_FieldNameLoader  = fieldNameLoader;
             m_SpawnPointLoader = spawnPointLoader;
             m_FieldArgsStore   = fieldArgsStore;
             m_PlayTimeStore    = playTimeStore;
+            m_FieldNames       = Array.Empty<string>();
+        }
+
+        /// <summary>Reads the fields' names, before the page is first shown.</summary>
+        internal async Task LoadAsync()
+        {
+            m_FieldNames = await m_FieldNameLoader.LoadAsync();
         }
 
         string IDebugRoomList.GetRowText(int row)

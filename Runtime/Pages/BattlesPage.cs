@@ -19,27 +19,35 @@ namespace RPGFramework.DebugRoom
 
         private static readonly BattleFlags[] m_ModeFlags = { BattleFlags.DISABLE_GAME_OVER_ON_TIME_OUT, BattleFlags.DISABLE_GAME_OVER_ON_DEFEAT };
 
-        private readonly IReadOnlyList<string> m_ArenaNames;
-        private readonly IReadOnlyList<string> m_EncounterNames;
-        private readonly BattleFlags[]         m_BattleFlags;
-        private readonly IBattleArgsStore      m_BattleArgsStore;
-        private readonly IBattleModeStore      m_BattleModeStore;
+        private readonly IDebugBattleArenaNameLoader m_ArenaNameLoader;
+        private readonly IReadOnlyList<string>       m_EncounterNames;
+        private readonly BattleFlags[]               m_BattleFlags;
+        private readonly IBattleArgsStore            m_BattleArgsStore;
+        private readonly IBattleModeStore            m_BattleModeStore;
 
-        private BattleFlags m_Flags;
-        private int         m_Arena;
+        private IReadOnlyList<string> m_ArenaNames;
+        private BattleFlags           m_Flags;
+        private int                   m_Arena;
 
         string IDebugRoomList.Title => "Battles";
         int IDebugRoomList.   Count => 1 + m_EncounterNames.Count + m_BattleFlags.Length + m_ModeFlags.Length;
 
-        internal BattlesPage(IDebugBattleEncounterDatabase encounterDatabase, IDebugBattleArenaDatabase arenaDatabase, IBattleArgsStore battleArgsStore, IBattleModeStore battleModeStore)
+        internal BattlesPage(IDebugBattleEncounterDatabase encounterDatabase, IDebugBattleArenaNameLoader arenaNameLoader, IBattleArgsStore battleArgsStore, IBattleModeStore battleModeStore)
         {
-            m_ArenaNames      = arenaDatabase.ArenaNames;
+            m_ArenaNameLoader = arenaNameLoader;
+            m_ArenaNames      = Array.Empty<string>();
             m_EncounterNames  = encounterDatabase.EncounterNames;
             m_BattleFlags     = BattleOwnFlags();
             m_BattleArgsStore = battleArgsStore;
             m_BattleModeStore = battleModeStore;
             m_Flags           = BattleFlags.DEFAULT;
             m_Arena           = 0;
+        }
+
+        /// <summary>Reads the arenas' names, before the page is first shown.</summary>
+        internal async Task LoadAsync()
+        {
+            m_ArenaNames = await m_ArenaNameLoader.LoadAsync();
         }
 
         string IDebugRoomList.GetRowText(int row)
